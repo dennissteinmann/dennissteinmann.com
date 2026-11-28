@@ -28,7 +28,7 @@ Schalter: `LAUNCHED` in `src/site.config.ts`. Solange er `false` ist, gilt:
 | | Platzhalter (`LAUNCHED = false`) | Livegang (`LAUNCHED = true`) |
 |---|---|---|
 | `npm run dev` | vollständige Seite (zum Weiterarbeiten) | vollständige Seite |
-| `npm run build` / Server | nur `/` = „Im Aufbau“ (Wappen, Name, Rolle, E-Mail), `/impressum/`, `/datenschutz/`, `404.html`, `robots.txt`, `sitemap.xml` (nur `/`), Icons, `og/default.png`, Personenbild, `/admin/` (CMS) | alles |
+| `npm run build` / Server | nur `/` = digitale Visitenkarte (Name, E-Mail), `/impressum/`, `/datenschutz/`, `404.html`, `robots.txt`, `sitemap.xml` (nur `/`), Icons, `og/default.png`, Personenbild, `/admin/` (CMS) | alles |
 
 So funktioniert es:
 - `src/lib/launch.ts` → `PLACEHOLDER` (= `!LAUNCHED` im Produktions-Build). Startseite
