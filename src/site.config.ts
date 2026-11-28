@@ -5,7 +5,7 @@
 
 /**
  * Livegang-Schalter (docs/DEPLOYMENT.md → „Platzhalter-Modus“).
- * `false`: Der Produktions-Build liefert nur die Platzhalterseite „Im Aufbau“
+ * `false`: Der Produktions-Build liefert nur die Visitenkarte (Name + E-Mail)
  * plus Impressum und Datenschutz – alles andere wird gebaut und geprüft, aber
  * nicht ausgeliefert. `npm run dev` zeigt weiterhin die vollständige Seite.
  * `true`: vollständige Seite geht live (nächster Push auf main).

@@ -4,6 +4,14 @@ Neue Einträge oben anfügen. Format: Datum · Entscheidung · Begründung · Ko
 
 ---
 
+### 2026-11-28 · Platzhalter = digitale Visitenkarte (nur Name + E-Mail)
+**Begründung:** Vorgabe von Dennis: Die Seite zeigt nur seinen Namen und
+`hello@dennissteinmann.com`, „alles andere hat dort nichts zu suchen“. **Konsequenz:**
+Wappen, Messinglinie, Rolle, „Im Aufbau“-Satz, GitHub-Link und ©-Zeile entfallen auf der
+Startseite; Seitentitel = nur der Name, Description = Name + E-Mail. Mechanik unverändert
+(`LAUNCHED = false`, siehe Eintrag vom 2026-11-19). **Bewusst behalten:** zwei kleine Links
+zu Impressum und Datenschutz (§ 5 DDG / Art. 13 DSGVO – Server-Logs), sonst Abmahnrisiko.
+
 ### 2026-11-19 · Platzhalter-Modus bis zum Livegang
 **Begründung:** Vorgabe von Dennis: vorerst eine minimalistische „Im Aufbau“-Seite statt der
 vollständigen Website (offene TODOs: Profile, importierte Projekte, Themen, Über-Text).
