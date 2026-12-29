@@ -59,7 +59,7 @@ const jsonLd = graph(websiteSchema(), breadcrumbSchema(crumbs), {
         <div><dt>Art</dt><dd>{PROJECT_KIND_LABELS[d.kind]}</dd></div>
         <div><dt>Status</dt><dd>{STATUS_LABELS[d.status]}</dd></div>
         {d.role && <div><dt>Rolle</dt><dd>{d.role}</dd></div>}
-        <div><dt>Zeitraum</dt><dd>{formatMonth(d.started)}{d.ended ? ` – ${formatMonth(d.ended)}` : d.status === 'aktiv' ? ' – heute' : ''}</dd></div>
+        <div><dt>Zeitraum</dt><dd>{d.started.getFullYear()}{d.ended ? ` – ${d.ended.getFullYear()}` : d.status === 'aktiv' ? ' – heute' : ''}</dd></div>
         {d.url && <div><dt>Website</dt><dd><a href={d.url} rel="noopener">{domain}</a></dd></div>}
         {d.links.map((l) => <div><dt>{l.label}</dt><dd><a href={l.url} rel="noopener">Öffnen</a></dd></div>)}
         {topics.length > 0 && <div><dt>Themen</dt><dd>{topics.map((t, i) => <>{i > 0 && ', '}<a href={`/themen/${t.id}/`}>{t.data.title}</a></>)}</dd></div>}
