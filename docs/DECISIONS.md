@@ -4,6 +4,14 @@ Neue Einträge oben anfügen. Format: Datum · Entscheidung · Begründung · Ko
 
 ---
 
+### 2026-12-29 · Plattform für Unternehmertum: drei Rubriken, Beiträge zuerst
+**Begründung:** Dennis will einen eigenen Ort, an dem er vom Aufbau seiner Unternehmen, vom Alltag
+als Unternehmer und von anderen Unternehmen berichtet. Die Website war dafür schon angelegt.
+**Konsequenz:** Pflichtfeld `rubrik` (`aufbau`, `alltag`, `anderswo`) mit eigenen Seiten; die
+Startseite zeigt zuerst den neuesten Beitrag; Themen, Medien und Presse stehen in der Fußzeile.
+Sichtbar heißen die Texte „Beiträge“, die URLs `/explorationen/<slug>/` bleiben unverändert.
+`anderswo` braucht immer Quellen. `LAUNCHED` bleibt `false`, bis Dennis den Livegang freigibt.
+
 ### 2026-11-28 · Platzhalter = digitale Visitenkarte (nur Name + E-Mail)
 **Begründung:** Vorgabe von Dennis: Die Seite zeigt nur seinen Namen und
 `hello@dennissteinmann.com`, „alles andere hat dort nichts zu suchen“. **Konsequenz:**

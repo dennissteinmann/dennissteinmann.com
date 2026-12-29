@@ -1,6 +1,6 @@
 ---
 /** Typografischer Index der Explorationen – wie ein Inhaltsverzeichnis. */
-import { type Exploration, KIND_LABELS, formatMonth, isoDate } from '@/lib/content';
+import { type Exploration, rubrikLabel, formatDate, isoDate } from '@/lib/content';
 
 export interface Props { items: Exploration[]; headingLevel?: 'h2' | 'h3'; showSummary?: boolean }
 const { items, headingLevel: H = 'h3', showSummary = true } = Astro.props;
@@ -10,12 +10,12 @@ const { items, headingLevel: H = 'h3', showSummary = true } = Astro.props;
   {items.map((e) => (
     <li class="xl__item">
       <a href={`/explorationen/${e.id}/`} class="xl__link plain">
-        <time class="meta xl__date" datetime={isoDate(e.data.pubDate)}>{formatMonth(e.data.pubDate)}</time>
+        <time class="meta xl__date" datetime={isoDate(e.data.pubDate)}>{formatDate(e.data.pubDate)}</time>
         <div class="xl__body">
           <H class="display xl__title">{e.data.title}</H>
           {showSummary && <p class="xl__summary">{e.data.description}</p>}
         </div>
-        <span class="label xl__kind">{KIND_LABELS[e.data.kind]}{e.data.draft && ' · Entwurf'}</span>
+        <span class="label xl__kind">{rubrikLabel(e)}{e.data.draft && ' · Entwurf'}</span>
       </a>
     </li>
   ))}

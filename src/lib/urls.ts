@@ -3,7 +3,7 @@
  * sitemap.xml und llms.txt – so können beide nie auseinanderlaufen.
  * Neue indexierbare Route? → hier ergänzen.
  */
-import { NAV } from '@/site.config';
+import { NAV, SECONDARY_NAV } from '@/site.config';
 import { getExplorations, getProjects, getPages, getTopics, DEDICATED_PAGES } from './content';
 
 export type IndexableUrl = { path: string; title: string; description?: string; lastmod?: Date; section: string };
@@ -16,7 +16,7 @@ export async function getIndexableUrls(): Promise<IndexableUrl[]> {
 
   return [
     { path: '/', title: 'Startseite', section: 'Hauptseiten', lastmod: latest },
-    ...NAV.map((n) => ({ path: n.href, title: n.label, description: n.description, section: 'Hauptseiten', lastmod: latest })),
+    ...[...NAV, ...SECONDARY_NAV].map((n) => ({ path: n.href, title: n.label, description: n.description, section: 'Hauptseiten', lastmod: latest })),
     { path: '/logbuch/', title: 'Logbuch', section: 'Hauptseiten' },
     ...pages.map((p) => ({ path: `/${p.id}/`, title: p.data.title, description: p.data.description, lastmod: p.data.updated, section: 'Seiten' })),
     ...explorations.filter((e) => !e.data.draft).map((e) => ({

@@ -36,6 +36,7 @@ Neue Explorationen, Projekte und Seiten starten als `draft: true` → lokal sich
 | `title` | ✓ | 5–80 Zeichen |
 | `description` | ✓ | 70–165 Zeichen – Such-Snippet |
 | `summary` | ✓ | 120–600 Zeichen – die These, sichtbar oben, für KI-Suche |
+| `rubrik` | ✓ | `aufbau` (eigene Marken) · `alltag` (kurze Notizen) · `anderswo` (andere Unternehmen, immer mit `sources`) |
 | `kind` | | `essay` · `theorie` · `geschichte` · `analyse` · `anleitung` · `notiz` |
 | `stage` | | `keimling` · `wachsend` · `ausgereift` – Gedanken dürfen wachsen |
 | `pubDate` / `updated` | ✓ / | `updated` bei substanzieller Überarbeitung |

@@ -113,8 +113,8 @@ sich schreibt.
   Dennis' eigenen Texten (Explorationen, Über).
 - ❌ Pathos, Metaphern, Leitsätze als Headline, Latein/Motto im UI, Superlative, Füllwörter,
   Selbstlob, Startup-Jargon („Lass uns …“, „Let's build“).
-- Die Startseite führt mit **Wappen → Name → faktische Zeile → Zierlinie → Verzeichnis**.
-  Das Verzeichnis (`index.astro`) ist das Herzstück: ein Bereich pro Zeile, mit echtem Zähler.
+- Die Startseite führt mit **Name → faktischer Satz → Porträt → neuester Beitrag → drei Rubriken**.
+  Die Beiträge sind das Herzstück, das Verzeichnis steht in der Fußzeile.
 
 ## 7. Mechanik
 

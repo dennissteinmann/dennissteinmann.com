@@ -58,6 +58,8 @@ const explorations = defineCollection({
       description: metaDescription,
       /** Answer-first: die These / Kernaussage in 2–4 Sätzen. Wichtigstes AISO-Feld. */
       summary: z.string().min(120).max(600),
+      /** Rubrik der Plattform: eigener Aufbau, Unternehmeralltag oder andere Unternehmen (RUBRIKEN in site.config.ts). */
+      rubrik: z.enum(['aufbau', 'alltag', 'anderswo']),
       kind: z.enum(['essay', 'theorie', 'geschichte', 'analyse', 'anleitung', 'notiz']).default('essay'),
       stage: z.enum(['keimling', 'wachsend', 'ausgereift']).default('wachsend'),
       pubDate: z.coerce.date(),

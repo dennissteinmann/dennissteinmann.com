@@ -6,14 +6,14 @@ import { getExplorations } from '@/lib/content';
 import { breadcrumbSchema, collectionSchema, graph, websiteSchema } from '@/lib/seo';
 
 const items = await getExplorations();
-const title = 'Explorationen';
-const description = 'Explorationen von Dennis Steinmann: lange Gedanken, Theorien und Geschichten über Technologie, Unternehmertum, KI und Marken – sie wachsen mit der Zeit.';
+const title = 'Alle Beiträge';
+const description = 'Alle Beiträge von Dennis Steinmann über den Aufbau eigener Marken, den Alltag als Unternehmer und das, was andere Unternehmen machen.';
 const crumbs = [{ name: 'Start', path: '/' }, { name: title, path: '/explorationen/' }];
 const byYear = Map.groupBy(items, (e) => e.data.pubDate.getFullYear());
 ---
 
 <BaseLayout title={title} description={description} jsonLd={graph(websiteSchema(), breadcrumbSchema(crumbs), collectionSchema('/explorationen/', title, description, items.map((e) => ({ path: `/explorationen/${e.id}/`, name: e.data.title }))))}>
-  <PageHeader title="Explorationen" lead="Gedanken, die Zeit brauchen. Manche sind fertig, die meisten wachsen weiter – jede trägt ihr Datum und ihre Geschichte." crumbs={crumbs} />
+  <PageHeader title="Alle Beiträge" lead="Aufbau, Alltag und Anderswo, nach Datum geordnet." crumbs={crumbs} />
   <section class="wrap space">
     {[...byYear].map(([year, list]) => (
       <div class="year">

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { RUBRIKEN } from '@/site.config';
 
 export type Exploration = CollectionEntry<'explorations'>;
 export type Project = CollectionEntry<'projects'>;
@@ -41,6 +42,7 @@ export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 export const KIND_LABELS: Record<Exploration['data']['kind'], string> = {
   essay: 'Essay', theorie: 'Theorie', geschichte: 'Geschichte', analyse: 'Analyse', anleitung: 'Anleitung', notiz: 'Notiz',
 };
+export const rubrikLabel = (e: Exploration) => RUBRIKEN.find((r) => r.id === e.data.rubrik)!.label;
 export const STAGE_LABELS: Record<Exploration['data']['stage'], string> = {
   keimling: 'erste Gedanken', wachsend: 'wird weitergedacht', ausgereift: 'ausgereift',
 };

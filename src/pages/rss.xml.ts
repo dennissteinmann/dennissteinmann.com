@@ -6,7 +6,7 @@ import { getExplorations } from '@/lib/content';
 export async function GET(context: APIContext) {
   const items = (await getExplorations()).filter((e) => !e.data.draft);
   return rss({
-    title: `${SITE.name} – Explorationen`,
+    title: `${SITE.name} – Beiträge`,
     description: PERSON.description,
     site: context.site ?? SITE.url,
     trailingSlash: true,
