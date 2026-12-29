@@ -97,6 +97,7 @@ collections:
       - { name: slug, label: Slug (URL – nie ändern), widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'kleinbuchstaben-mit-bindestrichen'] }
       - { name: description, label: Meta-Description (70–165 Zeichen), widget: string, pattern: ['^.{70,165}$', '70 bis 165 Zeichen'] }
       - { name: summary, label: Kernaussage (min. 120 Zeichen – wichtigstes KI-Feld), widget: text }
+      - { name: rubrik, label: Rubrik, widget: select, options: [aufbau, alltag, anderswo], default: aufbau }
       - { name: kind, label: Art, widget: select, options: [essay, theorie, geschichte, analyse, anleitung, notiz], default: essay }
       - { name: stage, label: Reife, widget: select, options: [keimling, wachsend, ausgereift], default: keimling }
       - { name: pubDate, label: Veröffentlicht, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }

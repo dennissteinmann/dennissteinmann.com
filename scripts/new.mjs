@@ -42,6 +42,7 @@ description: ${DESC}
 summary: >-
   TODO: Was ist der Gedanke, was ist die Antwort, warum ist das wichtig? Mindestens 120 Zeichen,
   damit Leser und Maschinen sofort verstehen, worum es geht.
+rubrik: aufbau # aufbau | alltag | anderswo
 kind: essay # essay | theorie | geschichte | analyse | anleitung | notiz
 stage: keimling # keimling | wachsend | ausgereift
 pubDate: ${today}

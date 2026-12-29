@@ -1,0 +1,22 @@
+---
+/** Übersichtsseite einer Rubrik (Aufbau, Alltag, Anderswo). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import ExplorationList from '@/components/ExplorationList.astro';
+import { RUBRIKEN, type RubrikId } from '@/site.config';
+import { getExplorations } from '@/lib/content';
+import { breadcrumbSchema, collectionSchema, graph, websiteSchema } from '@/lib/seo';
+
+export interface Props { id: RubrikId }
+const r = RUBRIKEN.find((x) => x.id === Astro.props.id)!;
+const path = `/${r.id}/`;
+const items = (await getExplorations()).filter((e) => e.data.rubrik === r.id);
+const crumbs = [{ name: 'Start', path: '/' }, { name: r.label, path }];
+---
+
+<BaseLayout title={r.label} description={r.description} jsonLd={graph(websiteSchema(), breadcrumbSchema(crumbs), collectionSchema(path, r.label, r.description, items.map((e) => ({ path: `/explorationen/${e.id}/`, name: e.data.title }))))}>
+  <PageHeader title={r.label} lead={r.lead} crumbs={crumbs} />
+  <section class="wrap space">
+    {items.length > 0 ? <ExplorationList items={items} headingLevel="h2" /> : <p class="muted">Noch keine Beiträge.</p>}
+  </section>
+</BaseLayout>

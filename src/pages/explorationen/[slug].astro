@@ -8,7 +8,7 @@ import { mdxComponents } from '@/components/mdx';
 import portrait from '@/assets/brand/portrait.jpg';
 import { PERSON } from '@/site.config';
 import {
-  type Exploration, getExplorations, getRelated, formatDate, isoDate, readingTime, wordCount, minutesLabel, KIND_LABELS, STAGE_LABELS,
+  type Exploration, getExplorations, getRelated, formatDate, isoDate, readingTime, wordCount, minutesLabel, KIND_LABELS, rubrikLabel,
 } from '@/lib/content';
 import { articleSchema, breadcrumbSchema, faqSchema, graph, personSchema, websiteSchema } from '@/lib/seo';
 
@@ -25,7 +25,7 @@ const related = await getRelated(entry);
 const path = `/explorationen/${entry.id}/`;
 const ogImage = `/og/explorationen/${entry.id}.png`;
 const toc = headings.filter((h) => h.depth === 2);
-const crumbs = [{ name: 'Start', path: '/' }, { name: 'Explorationen', path: '/explorationen/' }, { name: d.title, path }];
+const crumbs = [{ name: 'Start', path: '/' }, { name: 'Beiträge', path: '/explorationen/' }, { name: d.title, path }];
 
 const jsonLd = graph(
   websiteSchema(),
@@ -57,9 +57,9 @@ const jsonLd = graph(
     <header class="wrap head">
       <h1 class="display t-xl head__title">{d.title}</h1>
       <div class="head__meta meta">
-        <p>{KIND_LABELS[d.kind]} von <a href="/ueber/" rel="author">{PERSON.name}</a></p>
+        <p><a href={`/${d.rubrik}/`}>{rubrikLabel(entry)}</a>, von <a href="/ueber/" rel="author">{PERSON.name}</a></p>
         <p><time datetime={isoDate(d.pubDate)}>{formatDate(d.pubDate)}</time>{d.updated && <>, überarbeitet <time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></>}</p>
-        <p>{minutesLabel(readingTime(entry.body))} · {STAGE_LABELS[d.stage]}</p>
+        <p>{minutesLabel(readingTime(entry.body))}</p>
         <p>{topics.map((t, i) => <>{i > 0 && ', '}<a href={`/themen/${t.id}/`}>{t.data.title}</a></>)}</p>
       </div>
     </header>
@@ -105,7 +105,7 @@ const jsonLd = graph(
 
       {d.changelog.length > 0 && (
         <section class="block" aria-labelledby="log">
-          <h2 id="log" class="khead">Entwicklung dieses Gedankens</h2>
+          <h2 id="log" class="khead">Änderungen</h2>
           <ol class="changelog meta">{d.changelog.map((c) => <li><time datetime={isoDate(c.date)}>{formatDate(c.date)}</time> — {c.note}</li>)}</ol>
         </section>
       )}
@@ -123,7 +123,7 @@ const jsonLd = graph(
 
   {related.length > 0 && (
     <section class="wrap space">
-      <h2 class="khead related__h">Weiterdenken</h2>
+      <h2 class="khead related__h">Weiterlesen</h2>
       <ExplorationList items={related} />
     </section>
   )}

@@ -50,7 +50,7 @@ export const PERSON = {
  */
 export type Channel = { id: string; name: string; url?: string; handle?: string };
 export const CHANNELS: Channel[] = [
-  { id: 'linkedin', name: 'LinkedIn' },
+  { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/dennissteinmann/', handle: 'dennissteinmann' },
   { id: 'instagram', name: 'Instagram' },
   { id: 'x', name: 'X' },
   { id: 'youtube', name: 'YouTube' },
@@ -61,17 +61,31 @@ export const activeChannels = () => CHANNELS.filter((c): c is Channel & { url: s
 
 export type NavItem = { label: string; href: string; description?: string };
 
+/** Die drei Rubriken der Plattform. `id` = Feld `rubrik` der Beiträge und URL `/<id>/`. */
+export const RUBRIKEN = [
+  { id: 'aufbau', label: 'Aufbau', lead: 'Wie meine Marken entstehen: Entscheidungen, Zahlen und Fehler.', description: 'Dennis Steinmann berichtet aus dem Aufbau seiner eigenen Marken: welche Entscheidungen anstanden, was sie gekostet haben und was er daraus gelernt hat.' },
+  { id: 'alltag', label: 'Alltag', lead: 'Kurze Notizen aus dem Leben als Unternehmer.', description: 'Kurze Notizen von Dennis Steinmann aus dem Alltag als Unternehmer: Arbeitsnächte, Engpässe, Entscheidungen und was an einem Tag wirklich passiert.' },
+  { id: 'anderswo', label: 'Anderswo', lead: 'Was andere Unternehmen machen und was sich davon lernen lässt.', description: 'Dennis Steinmann ordnet ein, was bei anderen Unternehmen passiert: Gründungen, Übernahmen und Nachfolge, mit Quellen und eigener Einschätzung.' },
+] as const;
+export type RubrikId = (typeof RUBRIKEN)[number]['id'];
+
 /** Hauptnavigation – bewusst kurz. */
 export const NAV: NavItem[] = [
-  { label: 'Explorationen', href: '/explorationen/', description: 'Langform-Gedanken, Theorien und Geschichten' },
+  ...RUBRIKEN.map((r) => ({ label: r.label, href: `/${r.id}/`, description: r.lead })),
   { label: 'Projekte', href: '/projekte/', description: 'Apps, Software, Unternehmen und Medien' },
-  { label: 'Themen', href: '/themen/', description: 'Woran ich denke und wofür ich stehe' },
-  { label: 'Medien', href: '/medien/', description: 'Bilder, Videos, Auftritte und Dokumente' },
-  { label: 'Presse', href: '/presse/', description: 'Bio, Fotos, Fakten und Berichterstattung' },
   { label: 'Über', href: '/ueber/', description: 'Über Dennis Steinmann' },
 ];
 
+/** Weitere Bereiche: in der Fußzeile, in Sitemap und llms.txt, nicht in der Kopfzeile. */
+export const SECONDARY_NAV: NavItem[] = [
+  { label: 'Alle Beiträge', href: '/explorationen/', description: 'Alle Beiträge nach Jahr' },
+  { label: 'Themen', href: '/themen/', description: 'Woran ich denke und wofür ich stehe' },
+  { label: 'Medien', href: '/medien/', description: 'Bilder, Videos, Auftritte und Dokumente' },
+  { label: 'Presse', href: '/presse/', description: 'Bio, Fotos, Fakten und Berichterstattung' },
+];
+
 export const FOOTER_NAV: NavItem[] = [
+  ...SECONDARY_NAV,
   { label: 'Logbuch', href: '/logbuch/' },
   { label: 'Kontakt', href: '/kontakt/' },
   { label: 'RSS', href: '/rss.xml' },

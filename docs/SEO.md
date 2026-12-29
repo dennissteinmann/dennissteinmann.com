@@ -12,6 +12,7 @@ Leitsatz: *Eine Person, eine Domain, stabile URLs, eindeutige Aussagen, maschine
 | Exploration | `/explorationen/<slug>/` | `/explorationen/warum-diese-website/` |
 | Exploration (Markdown) | `/explorationen/<slug>.md` | für KI-Agenten |
 | Projekt | `/projekte/<slug>/` | `/projekte/dennissteinmann-com/` |
+| Rubrik | `/aufbau/`, `/alltag/`, `/anderswo/` | `/aufbau/` |
 | Thema (Experten-Hub) | `/themen/<slug>/` | `/themen/mobile-apps/` |
 | Medien / Presse | `/medien/`, `/presse/` | |
 | Logbuch | `/logbuch/#log-<datei>` | Anker, keine Einzelseiten |
